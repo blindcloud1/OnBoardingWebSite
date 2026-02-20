@@ -1,24 +1,12 @@
 import { useEffect, useState, ChangeEvent, FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles, Workflow, UserCheck } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { useLocation } from 'react-router-dom';
 import { db } from '../../lib/firebase';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import img1 from '../../assets/1b.png';
-import img2 from '../../assets/2b.png';
-import img3 from '../../assets/3b.png';
-import img4 from '../../assets/4b.png';
-import img5 from '../../assets/5b.png';
-import img6 from '../../assets/6b.png';
-import img7 from '../../assets/7b.png';
-import img8 from '../../assets/8b.png';
-import img9 from '../../assets/9b.png';
-
-const heroImages = [img1, img2, img3, img4, img5, img6, img7, img8, img9];
 
 export function Hero() {
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [contactName, setContactName] = useState('');
   const [phone, setPhone] = useState('');
@@ -29,22 +17,6 @@ export function Hero() {
   const [formError, setFormError] = useState('');
   const [formSuccess, setFormSuccess] = useState('');
   const location = useLocation();
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % heroImages.length);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const goToPrevious = () => {
-    setCurrentIndex((prev) => (prev - 1 + heroImages.length) % heroImages.length);
-  };
-
-  const goToNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % heroImages.length);
-  };
 
   const resetForm = () => {
     setContactName('');
@@ -106,6 +78,33 @@ export function Hero() {
     }
   };
 
+  const valueCards = [
+    {
+      icon: ShieldCheck,
+      title: 'Your data, protected.',
+      description:
+        'Customer and job data stays encrypted and centralized, so every team member sees only what they should.',
+    },
+    {
+      icon: Sparkles,
+      title: 'Your future, sorted.',
+      description:
+        'Regular updates keep BlindsCloud aligned with how modern blinds and shutters companies really work.',
+    },
+    {
+      icon: Workflow,
+      title: 'Your operations, easier.',
+      description:
+        'Automated statuses, reminders, and paperwork reduce admin time so you can focus on selling and installing.',
+    },
+    {
+      icon: UserCheck,
+      title: 'Your experts, standing-by.',
+      description:
+        'Onboarding and support teams know the blinds trade and help you configure BlindsCloud to match your process.',
+    },
+  ];
+
   return (
     <section className="relative pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden bg-brand-50 dark:bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -133,7 +132,7 @@ export function Hero() {
               </Button>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-sm text-slate-500 dark:text-slate-400 mb-16">
+            <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-sm text-slate-500 dark:text-slate-400 mb-10">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="text-green-500 w-4 h-4" />
                 <span>No credit card required</span>
@@ -147,51 +146,51 @@ export function Hero() {
                 <span>Free setup support</span>
               </div>
             </div>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative mx-auto max-w-5xl"
-          >
-            <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50 dark:border-slate-800">
-              <div className="relative aspect-[16/9] bg-slate-900 px-4 py-3">
-                {heroImages.map((src, index) => (
-                  <motion.img
-                    key={src}
-                    src={src}
-                    alt={`BlindsCloud dashboard ${index + 1}`}
-                    className="absolute inset-0 w-full h-full object-contain"
-                    initial={false}
-                    animate={{
-                      opacity: index === currentIndex ? 1 : 0,
-                      scale: index === currentIndex ? 1 : 1.02,
-                    }}
-                    transition={{ duration: 0.6 }}
-                  />
-                ))}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              {valueCards.map((card) => (
+                <div
+                  key={card.title}
+                  className="h-full rounded-2xl border border-slate-200/70 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 shadow-lg hover:shadow-[0_0_32px_rgba(59,130,246,0.35)] hover:border-[#3B82F6] transition-all duration-300 text-left px-5 py-6 flex flex-col"
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#2563EB]/10 dark:bg-[#3B82F6]/20 flex items-center justify-center">
+                      <card.icon className="w-5 h-5 text-[#2563EB] dark:text-[#3B82F6]" />
+                    </div>
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white md:whitespace-nowrap">
+                      {card.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {card.description}
+                  </p>
+                </div>
+              ))}
             </div>
 
-            <button
-              type="button"
-              onClick={goToPrevious}
-              className="absolute inset-y-0 left-4 my-auto h-10 w-10 rounded-full bg-white/80 text-slate-800 dark:bg-slate-800/80 dark:text-slate-100 flex items-center justify-center shadow-lg hover:bg-white dark:hover:bg-slate-700 transition-colors"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={goToNext}
-              className="absolute inset-y-0 right-4 my-auto h-10 w-10 rounded-full bg-white/80 text-slate-800 dark:bg-slate-800/80 dark:text-slate-100 flex items-center justify-center shadow-lg hover:bg-white dark:hover:bg-slate-700 transition-colors"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl -z-10" />
-            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-accent-500/10 rounded-full blur-3xl -z-10" />
+            <div className="mt-10 max-w-4xl mx-auto">
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0F172A] shadow-xl px-6 py-6 sm:px-10 sm:py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div className="max-w-2xl text-left">
+                  <p className="text-xs font-semibold tracking-[0.16em] text-sky-100/80 uppercase mb-2">
+                    Ready to simplify?
+                  </p>
+                  <h3 className="text-lg md:text-xl font-semibold text-white mb-1">
+                    Want to carry on with all of those painful processes?
+                  </h3>
+                  <p className="text-sm text-sky-100/90">
+                    We didn&apos;t think so. Arrange a demo of BlindsCloud and see how it streamlines
+                    your workflow and optimises your blinds business.
+                  </p>
+                </div>
+                <Button
+                  size="lg"
+                  className="shrink-0 bg-white text-[#1D4ED8] hover:bg-slate-100 shadow-md px-6"
+                  onClick={handleOpenDemo}
+                >
+                  Arrange a Demo
+                </Button>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

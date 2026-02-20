@@ -4,16 +4,95 @@ export function About() {
   return (
     <section id="about" className="py-24 bg-white dark:bg-slate-950 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center justify-center px-4 py-1.5 rounded-full border border-brand-100 dark:border-brand-800 bg-brand-50 dark:bg-brand-900/40 text-xs font-semibold tracking-wide uppercase text-brand-600">
-            About BlindsCloud
-          </span>
-          <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-900 dark:text-white">
-            Built For Window Treatment Teams Who Want To Grow
-          </h2>
-          <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
-            BlindsCloud is a modern operating system for blinds and shutter businesses, bringing office staff and installers together in one place so nothing falls through the cracks.
-          </p>
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 shadow-sm text-left">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-900 dark:text-white">
+              About Us
+            </h2>
+            <p className="mt-4 text-base md:text-lg text-slate-600 dark:text-slate-300">
+              We specialise in providing blinds and shutter businesses with a complete software platform
+              for quoting, scheduling, installation, and after-care. BlindsCloud is designed to streamline
+              your entire job lifecycle, so every window covering is delivered exactly to your clients&apos;
+              requirements while your team manages inventory, orders, and communication from one place.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-brand-900 p-8 shadow-sm text-left text-slate-100">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-white">
+              What BlindsCloud Helps You With
+            </h3>
+
+            <div className="sm:hidden space-y-4 text-sm">
+              <div>
+                <p className="font-semibold text-white">Quoting & Invoicing</p>
+                <p className="mt-1 text-brand-100/80">
+                  Build accurate quotes, convert them to jobs, and send invoices from a single system.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-white">Scheduling & Calendars</p>
+                <p className="mt-1 text-brand-100/80">
+                  Plan surveys and installs with shared calendars so every team member knows where to be.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-white">Production & Fitting</p>
+                <p className="mt-1 text-brand-100/80">
+                  Track every job from made-to-measure production through to fitting, with photos and notes.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-white">Stock & Purchasing</p>
+                <p className="mt-1 text-brand-100/80">
+                  Keep on top of fabrics, components, and supplier orders so you never miss a deadline.
+                </p>
+              </div>
+            </div>
+
+            <div className="hidden sm:grid grid-cols-3 grid-rows-3 gap-4 items-center text-sm">
+              <div className="col-span-3 row-start-1 flex justify-center">
+                <div className="max-w-xs text-center">
+                  <p className="font-semibold text-white">Quoting & Invoicing</p>
+                  <p className="mt-1 text-brand-100/80">
+                    Build accurate quotes, convert them to jobs, and send invoices from a single system.
+                  </p>
+                </div>
+              </div>
+
+              <div className="col-start-1 row-start-2 flex justify-center">
+                <div className="max-w-xs text-left">
+                  <p className="font-semibold text-white">Despatch & Fitting</p>
+                  <p className="mt-1 text-brand-100/80">
+                    Coordinate installers, capture site photos, and keep every fitting on schedule.
+                  </p>
+                </div>
+              </div>
+
+              <div className="col-start-2 row-start-2 flex justify-center">
+                <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-brand-500 via-brand-400 to-brand-700 flex items-center justify-center shadow-lg border border-brand-200/40">
+                  <span className="text-3xl font-extrabold text-white">BC</span>
+                </div>
+              </div>
+
+              <div className="col-start-3 row-start-2 flex justify-center">
+                <div className="max-w-xs text-left">
+                  <p className="font-semibold text-white">Scheduling & Calendars</p>
+                  <p className="mt-1 text-brand-100/80">
+                    Plan surveys and installs with shared calendars so every team member knows where to be.
+                  </p>
+                </div>
+              </div>
+
+              <div className="col-span-3 row-start-3 flex justify-center">
+                <div className="max-w-xl text-center">
+                  <p className="font-semibold text-white">Stock & Purchasing</p>
+                  <p className="mt-1 text-brand-100/80">
+                    Keep on top of fabrics, components, and supplier orders so you never miss a deadline.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -92,4 +171,3 @@ export function About() {
     </section>
   );
 }
-

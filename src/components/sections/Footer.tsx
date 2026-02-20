@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '../ui/Button';
-import logo from '../../assets/BlindCloudLogo.jpeg';
+import logo from '../../assets/BlindCloudLogo.png';
 
 export function Footer() {
   return (
@@ -23,10 +23,9 @@ export function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-4">Product</h4>
             <ul className="space-y-2 text-sm">
+              <li><Link to="/about" className="hover:text-white transition-colors">About</Link></li>
               <li><Link to="/features" className="hover:text-white transition-colors">Features</Link></li>
-              <li><Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
-              <li><Link to="/security" className="hover:text-white transition-colors">Security</Link></li>
-              <li><Link to="/changelog" className="hover:text-white transition-colors">Changelog</Link></li>
+              <li><Link to="/how-it-works" className="hover:text-white transition-colors">How It Works</Link></li>
             </ul>
           </div>
 
@@ -35,8 +34,6 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/?book-demo=1" className="hover:text-white transition-colors">Contact</Link></li>
-              <li><Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
             </ul>
             <div className="mt-4 space-y-1 text-sm">
               <p>

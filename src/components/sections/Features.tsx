@@ -1,17 +1,14 @@
 import { motion } from 'framer-motion';
-import { 
-  LayoutDashboard, 
-  Users, 
-  Receipt, 
-  Mail, 
-  Smartphone, 
-  PenTool, 
-  WifiOff, 
-  ShieldCheck 
+import {
+  LayoutDashboard,
+  Users,
+  Receipt,
+  Mail,
+  Smartphone,
+  PenTool,
+  WifiOff,
+  ShieldCheck,
 } from 'lucide-react';
-import f1 from '../../assets/f1.png';
-import f2 from '../../assets/f2.png';
-import f3 from '../../assets/f3.png';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card';
 
 const officeFeatures = [
@@ -62,20 +59,20 @@ const fieldFeatures = [
 
 const featureScreens = [
   {
-    title: "Business Dashboard",
-    description: "High-level views of revenue, pipeline, and active jobs so you always know what is happening in the business.",
-    image: f1
+    title: 'Business Dashboard',
+    description:
+      'High-level views of revenue, pipeline, and active jobs so you always know what is happening in the business.',
   },
   {
-    title: "User Management",
-    description: "Simple control over team members, permissions, and roles, so everyone only sees what they need.",
-    image: f2
+    title: 'User Management',
+    description:
+      'Simple control over team members, permissions, and roles, so everyone only sees what they need.',
   },
   {
-    title: "Reports",
-    description: "Clean visual reports that highlight profitability, trends, and performance across your jobs and teams.",
-    image: f3
-  }
+    title: 'Reports',
+    description:
+      'Clean visual reports that highlight profitability, trends, and performance across your jobs and teams.',
+  },
 ];
 
 export function Features() {
@@ -173,7 +170,7 @@ export function Features() {
           </motion.div>
         </div>
 
-        <div className="space-y-10">
+        <div className="space-y-10 max-w-3xl mx-auto">
           {featureScreens.map((screen, index) => (
             <motion.div
               key={screen.title}
@@ -181,7 +178,7 @@ export function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="grid grid-cols-1 lg:grid-cols-[minmax(260px,360px)_minmax(0,3fr)] gap-8 items-center"
+              className="grid grid-cols-1"
             >
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-lg relative overflow-visible">
                 <div className="hidden lg:block absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-7 h-7 rotate-45 bg-[#0F172A] border-r border-b border-[#020617] dark:bg-gradient-to-br dark:from-[#3B82F6] dark:to-[#1D4ED8] dark:border-transparent dark:shadow-[0_0_24px_rgba(59,130,246,0.7)]" />
@@ -191,13 +188,6 @@ export function Features() {
                 <p className="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
                   {screen.description}
                 </p>
-              </div>
-              <div className="rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-slate-950/60 h-72 lg:h-80 max-w-3xl w-full mx-auto">
-                <img
-                  src={screen.image}
-                  alt={screen.title}
-                  className="w-full h-full object-cover"
-                />
               </div>
             </motion.div>
           ))}
