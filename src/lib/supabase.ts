@@ -1,4 +1,3 @@
-import React from 'react';
 import { createClient } from '@supabase/supabase-js';
 
 // Replace these with your actual Supabase credentials

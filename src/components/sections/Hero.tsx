@@ -1,4 +1,5 @@
-import { useEffect, useState, ChangeEvent, FormEvent } from 'react';
+import { useEffect, useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles, Workflow, UserCheck } from 'lucide-react';
 import { Button } from '../ui/Button';
@@ -72,7 +73,7 @@ export function Hero() {
       setEmail('');
       setCompanySize('');
       setBookingTime('');
-    } catch (error) {
+    } catch {
       setFormError('Something went wrong while saving your request. Please try again.');
       setFormSuccess('');
     }
