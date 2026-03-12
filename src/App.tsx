@@ -10,6 +10,7 @@ import { SecurityPage } from './pages/SecurityPage';
 import { ChangelogPage } from './pages/ChangelogPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
+import { DocumentationPage } from './pages/DocumentationPage';
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
           <Route path="/changelog" element={<ChangelogPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/documentation" element={<DocumentationPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>

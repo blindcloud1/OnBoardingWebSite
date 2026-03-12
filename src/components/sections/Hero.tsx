@@ -42,8 +42,17 @@ export function Hero() {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     if (params.get('book-demo') === '1') {
-      resetForm();
-      setIsDemoOpen(true);
+      if (typeof window !== 'undefined') {
+        const alreadyOpened = window.sessionStorage.getItem('demoOpened') === '1';
+        if (!alreadyOpened) {
+          resetForm();
+          setIsDemoOpen(true);
+          window.sessionStorage.setItem('demoOpened', '1');
+        }
+      } else {
+        resetForm();
+        setIsDemoOpen(true);
+      }
     }
   }, [location.search]);
 

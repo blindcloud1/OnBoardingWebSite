@@ -67,6 +67,13 @@ export function Navbar() {
               How it Works
               <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-[#3B82F6] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
             </Link>
+            <Link
+              to="/documentation"
+              className="text-slate-100 hover:text-[#3B82F6] font-medium transition-colors duration-200 relative group"
+            >
+              Documentation
+              <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-[#3B82F6] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
+            </Link>
             <Link to="/?book-demo=1">
               <Button
                 size="sm"
@@ -126,6 +133,13 @@ export function Navbar() {
             onClick={() => setIsOpen(false)}
           >
             How it Works
+          </Link>
+          <Link
+            to="/documentation"
+            className="block text-slate-100 hover:text-[#3B82F6] font-medium px-2 py-1"
+            onClick={() => setIsOpen(false)}
+          >
+            Documentation
           </Link>
           <Link
             to="/?book-demo=1"
